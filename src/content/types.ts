@@ -36,6 +36,7 @@ export type CaseStudy = {
   figures: Figure[];
   gallery: Shot[];
   galleryKind: "wide" | "phone";
+  galleryNote?: Localized;
 };
 
 export type Project = {

@@ -49,7 +49,9 @@
   "github": {
     "eyebrow": "GitHub",
     "title": "Atividade recente",
-    "commits": "commits nos últimos 12 meses",
+    "commits": "commits em 12 meses",
+    "commitsSnapshot": "Públicos e privados até {date}",
+    "publicCommits": "{count} públicos na janela atual",
     "prs": "pull requests mergeados",
     "repos": "repositórios públicos",
     "profile": "Ver perfil",
