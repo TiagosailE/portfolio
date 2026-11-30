@@ -24,6 +24,75 @@ const runifyPhones = [
 
 export const featured: Project[] = [
   {
+    slug: "balletto",
+    name: "Balletto",
+    tagline: {
+      pt: "Sistema de gestão para uma escola de balé, da aula experimental à rematrícula.",
+      en: "Management software for a ballet school, from trial classes to annual renewals.",
+    },
+    role: {
+      pt: "Desenvolvimento full-stack · Sistema sob medida",
+      en: "Full-stack development · Custom software",
+    },
+    proof: {
+      pt: "A rematrícula em lote preserva o histórico da aluna e evita cobranças duplicadas por turma.",
+      en: "Batch renewals preserve each student's history and prevent duplicate fees for the same class.",
+    },
+    stack: ["Ruby on Rails 8.1", "PostgreSQL", "Hotwire", "Tailwind CSS", "Pundit"],
+    links: [],
+    cover: wide("/projects/balletto/painel.webp", "Painel de gestão do Balletto com turmas, pendências e próximos eventos", "Balletto dashboard with classes, outstanding fees, and upcoming events"),
+    coverKind: "wide",
+    caseStudy: {
+      context: {
+        pt: "Reescrevi a primeira versão acadêmica para atender à rotina da escola. O Balletto reúne alunos, turmas e pagamentos que antes ficavam espalhados em planilhas.",
+        en: "I rebuilt the original university project around the school's day-to-day work. Balletto brings student records, classes, and payments together in one place.",
+      },
+      contributions: [
+        { pt: "Pré-matrícula, aulas experimentais e lista de espera vinculada às vagas de cada turma.", en: "Pre-enrollment, trial classes, and waitlists tied to class capacity." },
+        { pt: "Cadastro de alunos e responsáveis, horários, chamada e rematrícula em lote.", en: "Student and guardian records, timetables, attendance, and batch renewals." },
+        { pt: "Mensalidades, pagamentos parciais, estornos e relatórios em Excel e PDF.", en: "Tuition, partial payments, reversals, and Excel and PDF reports." },
+        { pt: "Organização de eventos com cobranças por turma e lojinha com controle de estoque.", en: "Event planning with fees by class and an on-site shop with inventory tracking." },
+        { pt: "Portal em que cada responsável consulta as turmas da família, cobranças e comprovantes.", en: "A family portal for viewing class enrollments, fees, and receipts." },
+      ],
+      decisions: [
+        {
+          title: { pt: "O pagamento define o caixa", en: "Payments determine the account" },
+          body: {
+            pt: "Dinheiro vai para a gaveta e Pix vai para o banco. Cada pagamento movimenta seu caixa, mesmo quando a cobrança é quitada em partes.",
+            en: "Cash goes into the till and Pix payments go to the bank. Each payment updates its own account, even when a fee is paid in installments.",
+          },
+        },
+        {
+          title: { pt: "Rematrícula mantém o histórico", en: "Renewals keep enrollment history" },
+          body: {
+            pt: "A renovação cria uma versão do contrato e mantém a matrícula. Uma restrição no banco impede duplicar a taxa de rematrícula ao repetir o lote.",
+            en: "Renewal creates a new contract version under the existing enrollment. A database constraint prevents a repeated batch from duplicating renewal fees.",
+          },
+        },
+        {
+          title: { pt: "Acesso limitado à família", en: "Family-scoped access" },
+          body: {
+            pt: "A escola envia um convite de uso único. Depois do cadastro, o portal filtra alunos e cobranças pelo vínculo com o responsável.",
+            en: "The school sends a one-time invitation. After signup, the portal filters students and charges by their relationship to the guardian.",
+          },
+        },
+      ],
+      figures: [
+        { value: "2", label: { pt: "caixas acompanhados separadamente", en: "separately tracked cash accounts" } },
+        { value: "4", label: { pt: "perfis de acesso da equipe", en: "staff access roles" } },
+        { value: "47", label: { pt: "decisões de arquitetura documentadas", en: "documented architecture decisions" } },
+      ],
+      gallery: [
+        wide("/projects/balletto/turmas.webp", "Turmas com horários, professoras e vagas disponíveis", "Classes with timetables, teachers, and available spaces"),
+        wide("/projects/balletto/financeiro.webp", "Painel financeiro com cobranças, entradas, saídas e gráfico anual", "Finance dashboard with fees, income, expenses, and a yearly chart"),
+        wide("/projects/balletto/eventos.webp", "Agenda de ensaios e apresentações da escola", "Schedule of school rehearsals and performances"),
+        wide("/projects/balletto/portal.webp", "Cobranças em aberto e pagas no portal da família", "Outstanding and paid fees in the family portal"),
+      ],
+      galleryKind: "wide",
+      galleryNote: { pt: "Capturas do sistema com dados fictícios.", en: "Screenshots from the app using sample data." },
+    },
+  },
+  {
     slug: "paguessr",
     name: "PAguessr",
     tagline: {

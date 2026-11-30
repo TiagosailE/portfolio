@@ -72,7 +72,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/pro
           {pick(project.tagline, lang)}
         </p>
 
-        <dl className="mt-10 grid gap-6 border-y border-rule py-6 md:grid-cols-3">
+        <dl className={`mt-10 grid gap-6 border-y border-rule py-6 ${project.links.length ? "md:grid-cols-3" : "md:grid-cols-2"}`}>
           <div>
             <dt className="eyebrow">{t("role")}</dt>
             <dd className="mt-2">{pick(project.role, lang)}</dd>
@@ -81,12 +81,14 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/pro
             <dt className="eyebrow">{t("stack")}</dt>
             <dd className="mt-2">{project.stack.join(", ")}</dd>
           </div>
-          <div>
-            <dt className="eyebrow">{t("links")}</dt>
-            <dd className="mt-2 flex flex-col items-start gap-2">
-              <ExternalLinks links={project.links} locale={lang} />
-            </dd>
-          </div>
+          {project.links.length > 0 && (
+            <div>
+              <dt className="eyebrow">{t("links")}</dt>
+              <dd className="mt-2 flex flex-col items-start gap-2">
+                <ExternalLinks links={project.links} locale={lang} />
+              </dd>
+            </div>
+          )}
         </dl>
       </header>
 
@@ -167,6 +169,7 @@ export default async function CaseStudyPage({ params }: PageProps<"/[locale]/pro
         <h2 id="telas" className="eyebrow" data-station>
           {t("gallery")}
         </h2>
+        {study.galleryNote && <p className="mt-3 text-sm text-stone">{pick(study.galleryNote, lang)}</p>}
         <div
           className={`mt-8 grid gap-6 ${
             study.galleryKind === "phone" ? "grid-cols-2 sm:grid-cols-3" : "md:grid-cols-2"

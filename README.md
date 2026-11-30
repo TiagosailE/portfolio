@@ -9,7 +9,7 @@ Site pessoal com meus projetos, trajetória e contato. Em português, com versã
 - GSAP (ScrollTrigger, DrawSVG, SplitText) para as animações
 - next-intl para as rotas em português (`/`) e inglês (`/en`)
 
-As páginas são geradas de forma estática. A seção do GitHub busca os números na API pública e se atualiza a cada 6 horas, sem novo deploy.
+As páginas são geradas de forma estática. A seção do GitHub consulta a API a cada 6 horas para atualizar os números públicos. O total de commits que inclui repositórios privados é uma consulta datada, registrada em `commitSnapshot` em `src/lib/github.ts` após consultar `gh api search/commits` com a conta do perfil.
 
 ## Rodando localmente
 

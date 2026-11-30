@@ -3,8 +3,13 @@ import { contact } from "@/content/profile";
 const API = "https://api.github.com";
 const SIX_HOURS = 60 * 60 * 6;
 
+export const commitSnapshot = {
+  total: 1135,
+  date: "2026-11-30",
+};
+
 export type GithubActivity = {
-  commitsLastYear: number;
+  publicCommitsLastYear: number;
   mergedPulls: number;
   publicRepos: number;
 };
@@ -34,13 +39,13 @@ export async function getGithubActivity(): Promise<GithubActivity | null> {
 
   try {
     const [commits, merged, profile] = await Promise.all([
-      request<SearchCount>(`/search/commits?q=${encodeURIComponent(`author:${user} committer-date:>${oneYearAgo()}`)}&per_page=1`),
+      request<SearchCount>(`/search/commits?q=${encodeURIComponent(`author:${user} committer-date:>${oneYearAgo()} is:public`)}&per_page=1`),
       request<SearchCount>(`/search/issues?q=${mergedQuery}&per_page=1`),
       request<User>(`/users/${user}`),
     ]);
 
     return {
-      commitsLastYear: commits.total_count,
+      publicCommitsLastYear: commits.total_count,
       mergedPulls: merged.total_count,
       publicRepos: profile.public_repos,
     };
